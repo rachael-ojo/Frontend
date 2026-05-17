@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members — TaskFlow</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/avatars.css">
+  <link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body class="page">
+<nav class="navbar">
+  <a class="navbar-brand" href="/pages/home.html"><div class="navbar-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>TaskFlow</a>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <div class="dropdown"><button class="user-menu-trigger" id="user-menu-trigger"><div id="navbar-avatar"></div><svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <div class="dropdown-menu hidden" id="user-dropdown"><a class="dropdown-item" href="/pages/profile.html">Profile</a><div class="dropdown-divider"></div><button class="dropdown-item danger" id="logout-btn">Sign out</button></div></div>
+  </div>
+</nav>
+
+<div class="page-content" style="max-width:840px;margin:0 auto">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+    <a href="javascript:history.back()" class="btn btn-ghost btn-sm">← Back to board</a>
+    <h1 style="font-size:22px" id="board-name-title">Board Members</h1>
+  </div>
+
+  <!-- Invite -->
+  <div class="card card-body" style="margin-bottom:20px">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Invite a member</h3>
+    <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
+      <div class="form-group" style="flex:1;min-width:200px;position:relative">
+        <label class="form-label">Search users</label>
+        <input class="form-input" id="invite-search" placeholder="Name or email…" autocomplete="off">
+        <div class="dropdown-menu hidden" id="invite-results" style="width:100%;top:calc(100%+4px)"></div>
+      </div>
+      <div class="form-group" style="width:130px">
+        <label class="form-label">Role</label>
+        <select class="form-input form-select" id="invite-role">
+          <option value="member">Member</option>
+          <option value="admin">Admin</option>
+          <option value="viewer">Viewer</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members list -->
+  <div class="card card-body">
+    <h3 style="font-size:15px;font-weight:700;margin-bottom:16px">Current members</h3>
+    <div id="members-list"><div style="text-align:center;padding:20px"><span class="spinner spinner-dark"></span></div></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initMembersPage } from '../js/members.js';
+  import { getCurrentUser, logout } from '../js/auth.js';
+  import { renderAvatar, initDropdown } from '../js/helpers.js';
+
+  await initMembersPage();
+  const user = getCurrentUser();
+  if (user) document.getElementById('navbar-avatar').innerHTML = renderAvatar(user,'sm');
+  initDropdown('user-menu-trigger','user-dropdown');
+  document.getElementById('logout-btn')?.addEventListener('click', ()=>logout());
+</script>
+</body>
+</html>

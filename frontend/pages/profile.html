@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — TaskFlow</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/avatars.css">
+  <link rel="stylesheet" href="../styles/profile.css">
+  <link rel="stylesheet" href="../styles/activity.css">
+</head>
+<body class="page">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="/pages/home.html">
+    <div class="navbar-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+    TaskFlow
+  </a>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <div class="notif-btn">
+      <a href="/pages/notifications.html" class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></a>
+      <span class="notif-badge hidden" id="notif-badge"></span>
+    </div>
+    <div class="dropdown">
+      <button class="user-menu-trigger" id="user-menu-trigger">
+        <div id="navbar-avatar"></div>
+        <svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-menu hidden" id="user-dropdown">
+        <a class="dropdown-item" href="/pages/home.html">Home</a>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item danger" id="logout-btn">Sign out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+  <div class="profile-page">
+
+    <!-- Profile Header Card -->
+    <div class="profile-header-card">
+      <div class="profile-cover"></div>
+      <div class="profile-identity">
+        <div class="profile-avatar-wrapper">
+          <div id="profile-avatar" class="avatar-2xl avatar" style="border:4px solid var(--surface);box-shadow:var(--shadow)"></div>
+          <label class="profile-avatar-edit" id="profile-avatar-edit" title="Change avatar">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          </label>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display:none">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name" id="profile-name">Loading…</div>
+          <div class="profile-role" id="profile-role"></div>
+          <div class="profile-meta">
+            <div class="profile-meta-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span id="profile-email"></span>
+            </div>
+            <div class="profile-meta-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span id="profile-joined"></span>
+            </div>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-primary hidden" id="edit-profile-btn">Edit profile</button>
+          <button class="btn btn-secondary" id="logout-page-btn">Sign out</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="profile-tabs" id="profile-tabs">
+      <button class="profile-tab active" data-tab="activity">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Activity
+      </button>
+      <button class="profile-tab" data-tab="settings">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 5.34L3.93 6.75M20.49 12H22M2 12h1.51M19.07 19.07l-1.41-1.41M5.34 18.66l-1.41 1.41M12 20.49V22M12 2v1.51"/></svg>
+        Settings
+      </button>
+      <button class="profile-tab" data-tab="security">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Security
+      </button>
+    </div>
+
+    <!-- Activity Panel -->
+    <div data-tab-panel="activity">
+      <div class="profile-section">
+        <div class="profile-section-title">Recent Activity</div>
+        <div id="profile-activity"><div style="text-align:center;padding:20px"><span class="spinner spinner-dark"></span></div></div>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div data-tab-panel="settings" class="hidden">
+      <div class="profile-section" id="edit-profile-section">
+        <div class="profile-section-title">Edit Profile</div>
+        <form id="edit-profile-form" style="display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;gap:14px">
+            <div class="form-group" style="flex:1">
+              <label class="form-label">First name</label>
+              <input class="form-input" id="ef-first" placeholder="First name">
+            </div>
+            <div class="form-group" style="flex:1">
+              <label class="form-label">Last name</label>
+              <input class="form-input" id="ef-last" placeholder="Last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email address</label>
+            <input class="form-input" id="ef-email" type="email" placeholder="Email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Job title</label>
+            <input class="form-input" id="ef-title" placeholder="e.g. Product Designer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea class="form-input form-textarea" id="ef-bio" placeholder="Tell your team a bit about yourself…" rows="3"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end">
+            <button type="button" class="btn btn-secondary" id="cancel-edit-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-profile-btn">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Security Panel -->
+    <div data-tab-panel="security" class="hidden">
+      <div class="profile-section">
+        <div class="profile-section-title">Change Password</div>
+        <form id="change-password-form" style="display:flex;flex-direction:column;gap:16px;max-width:400px">
+          <div class="form-group">
+            <label class="form-label">Current password</label>
+            <input class="form-input" type="password" id="cp-current" placeholder="Current password" autocomplete="current-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">New password</label>
+            <input class="form-input" type="password" id="cp-new" placeholder="Min. 8 characters" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm new password</label>
+            <input class="form-input" type="password" id="cp-confirm" placeholder="Repeat new password" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="change-password-btn" style="width:fit-content">Change password</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script type="module">
+  import { initProfilePage } from '../js/profile.js';
+  import { getCurrentUser, logout } from '../js/auth.js';
+  import { renderAvatar, initDropdown } from '../js/helpers.js';
+  import { updateNotifBadge } from '../js/notifications.js';
+
+  await initProfilePage();
+
+  const user = getCurrentUser();
+  if (user) document.getElementById('navbar-avatar').innerHTML = renderAvatar(user, 'sm');
+  initDropdown('user-menu-trigger', 'user-dropdown');
+  document.getElementById('logout-btn')?.addEventListener('click', () => logout());
+  document.getElementById('logout-page-btn')?.addEventListener('click', () => logout());
+  updateNotifBadge();
+
+  // Tab switching
+  document.getElementById('profile-tabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-tab]');
+    if (!btn) return;
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('[data-tab-panel]').forEach(p => {
+      p.classList.toggle('hidden', p.dataset.tabPanel !== btn.dataset.tab);
+    });
+    // Show edit form when on settings tab
+    if (btn.dataset.tab === 'settings') {
+      document.getElementById('edit-profile-section')?.classList.remove('hidden');
+    }
+  });
+</script>
+</body>
+</html>

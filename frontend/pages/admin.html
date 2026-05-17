@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — TaskFlow</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/avatars.css">
+  <link rel="stylesheet" href="../styles/admin.css">
+</head>
+<body class="page">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="/pages/home.html">
+    <div class="navbar-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+    TaskFlow
+  </a>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <div class="notif-btn">
+      <a href="/pages/notifications.html" class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></a>
+      <span class="notif-badge hidden" id="notif-badge"></span>
+    </div>
+    <div class="dropdown">
+      <button class="user-menu-trigger" id="user-menu-trigger">
+        <div id="navbar-avatar"></div>
+        <span class="user-menu-name" id="navbar-username">…</span>
+        <svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-menu hidden" id="user-dropdown">
+        <a class="dropdown-item" href="/pages/profile.html">Profile</a>
+        <a class="dropdown-item" href="/pages/home.html">Home</a>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item danger" id="logout-btn">Sign out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page-content">
+
+  <!-- Stats Row -->
+  <div style="margin-bottom:24px">
+    <h1 style="font-size:26px;margin-bottom:4px">Admin Panel</h1>
+    <p style="color:var(--text-2);font-size:14px">Manage users, boards, and system settings.</p>
+  </div>
+
+  <div class="admin-stats" style="margin-bottom:28px">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+      <div><div class="stat-value" id="admin-stat-users">—</div><div class="stat-label">Total users</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon orange"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <div><div class="stat-value" id="admin-stat-boards">—</div><div class="stat-label">Total boards</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div><div class="stat-value" id="admin-stat-cards">—</div><div class="stat-label">Total cards</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div><div class="stat-value" id="admin-stat-active">—</div><div class="stat-label">Active today</div></div>
+    </div>
+  </div>
+
+  <!-- Two-col layout: sidebar nav + content -->
+  <div class="admin-layout">
+
+    <!-- Sidebar Nav -->
+    <div class="admin-sidebar" id="admin-nav">
+      <div class="admin-sidebar-header">Navigation</div>
+      <button class="admin-nav-item active" data-admin-nav="users">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Users
+      </button>
+      <button class="admin-nav-item" data-admin-nav="boards">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Boards
+      </button>
+      <button class="admin-nav-item" data-admin-nav="audit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Audit Log
+      </button>
+      <button class="admin-nav-item" data-admin-nav="settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M5.34 5.34L3.93 6.75M20.49 12H22M2 12h1.51M19.07 19.07l-1.41-1.41M5.34 18.66l-1.41 1.41M12 20.49V22M12 2v1.51"/></svg>
+        Settings
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-content">
+
+      <!-- USERS PANEL -->
+      <div data-admin-panel="users">
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <div class="admin-section-title">All Users</div>
+            <button class="btn btn-primary btn-sm" id="create-user-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New user
+            </button>
+          </div>
+          <div class="admin-section-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Last active</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="5" style="text-align:center;padding:24px;color:var(--text-3)"><span class="spinner spinner-dark"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOARDS PANEL -->
+      <div data-admin-panel="boards" class="hidden">
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <div class="admin-section-title">All Boards</div>
+          </div>
+          <div class="admin-section-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Board name</th>
+                  <th>Owner</th>
+                  <th>Members</th>
+                  <th>Cards</th>
+                  <th>Created</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="boards-tbody">
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-3)"><span class="spinner spinner-dark"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIT LOG PANEL -->
+      <div data-admin-panel="audit" class="hidden">
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <div class="admin-section-title">Audit Log</div>
+          </div>
+          <div class="admin-section-body" style="padding:0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody">
+                <tr><td colspan="4" style="text-align:center;padding:24px;color:var(--text-3)"><span class="spinner spinner-dark"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PANEL -->
+      <div data-admin-panel="settings" class="hidden">
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <div class="admin-section-title">System Settings</div>
+          </div>
+          <div class="admin-section-body">
+            <form id="admin-settings-form" style="display:flex;flex-direction:column;gap:18px;max-width:480px">
+              <div class="form-group">
+                <label class="form-label">App name</label>
+                <input class="form-input" name="appName" placeholder="TaskFlow">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max boards per user</label>
+                <input class="form-input" type="number" name="maxBoardsPerUser" placeholder="50" min="1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Max members per board</label>
+                <input class="form-input" type="number" name="maxMembersPerBoard" placeholder="100" min="1">
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <input type="checkbox" name="allowRegistration" id="setting-allow-reg" style="width:16px;height:16px;accent-color:var(--blue)">
+                <label for="setting-allow-reg" class="form-label" style="margin:0;cursor:pointer">Allow public registration</label>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <input type="checkbox" name="requireEmailVerification" id="setting-email-ver" style="width:16px;height:16px;accent-color:var(--blue)">
+                <label for="setting-email-ver" class="form-label" style="margin:0;cursor:pointer">Require email verification</label>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <input type="checkbox" name="maintenanceMode" id="setting-maintenance" style="width:16px;height:16px;accent-color:var(--blue)">
+                <label for="setting-maintenance" class="form-label" style="margin:0;cursor:pointer">Maintenance mode</label>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:fit-content">Save settings</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CREATE USER MODAL -->
+<div class="modal-overlay hidden" id="create-user-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Create new user</h3>
+      <button class="btn-icon" data-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="create-user-form" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px">
+          <div class="form-group" style="flex:1">
+            <label class="form-label">First name</label>
+            <input class="form-input" id="cu-first" placeholder="Jane" required>
+          </div>
+          <div class="form-group" style="flex:1">
+            <label class="form-label">Last name</label>
+            <input class="form-input" id="cu-last" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input class="form-input" id="cu-email" type="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="cu-password" type="password" placeholder="Min. 8 characters" required minlength="8">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role</label>
+          <select class="form-input form-select" id="cu-role">
+            <option value="member">Member</option>
+            <option value="admin">Admin</option>
+            <option value="viewer">Viewer</option>
+          </select>
+        </div>
+        <div class="modal-footer" style="padding:0;border:none;margin-top:4px">
+          <button type="button" class="btn btn-secondary" id="cancel-create-user">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create user</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initAdminPage } from '../js/admin.js';
+  import { getCurrentUser, logout } from '../js/auth.js';
+  import { renderAvatar, initDropdown } from '../js/helpers.js';
+  import { updateNotifBadge } from '../js/notifications.js';
+
+  await initAdminPage();
+
+  const user = getCurrentUser();
+  if (user) {
+    document.getElementById('navbar-avatar').innerHTML = renderAvatar(user, 'sm');
+    document.getElementById('navbar-username').textContent = user.firstName || '';
+  }
+  initDropdown('user-menu-trigger', 'user-dropdown');
+  document.getElementById('logout-btn')?.addEventListener('click', () => logout());
+  document.getElementById('cancel-create-user')?.addEventListener('click', () => {
+    document.getElementById('create-user-modal')?.classList.add('hidden');
+  });
+  updateNotifBadge();
+</script>
+</body>
+</html>

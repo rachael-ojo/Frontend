@@ -1,0 +1,61 @@
+/* ── labels.css ── */
+.label-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: opacity .15s, transform .15s var(--ease);
+  white-space: nowrap;
+}
+.label-pill:hover { opacity: .82; transform: scale(1.04); }
+
+.label-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  min-width: 220px;
+}
+.label-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .12s;
+}
+.label-picker-item:hover { background: var(--bg); }
+.label-picker-dot {
+  width: 28px; height: 14px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.label-picker-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.label-picker-check { color: var(--blue); opacity: 0; }
+.label-picker-item.selected .label-picker-check { opacity: 1; }
+.label-edit-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+.color-swatch {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform .15s var(--ease);
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.selected { border-color: var(--text); }

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — TaskFlow</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/auth.css">
+</head>
+<body>
+<div class="auth-page">
+  <!-- Left Branding -->
+  <div class="auth-panel">
+    <div class="auth-panel-logo">
+      <div class="auth-panel-logo-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      </div>
+      <span class="auth-panel-logo-text">TaskFlow</span>
+    </div>
+    <h1>Start managing smarter</h1>
+    <p>Join teams already using TaskFlow to ship projects faster with less stress.</p>
+    <div class="auth-features">
+      <div class="auth-feature"><div class="auth-feature-icon">🆓</div>Free forever for small teams</div>
+      <div class="auth-feature"><div class="auth-feature-icon">⚡</div>Up and running in 2 minutes</div>
+      <div class="auth-feature"><div class="auth-feature-icon">🔒</div>Enterprise-grade security</div>
+    </div>
+  </div>
+
+  <!-- Right Form -->
+  <div class="auth-form-container">
+    <div class="auth-form-box">
+      <div class="auth-form-header">
+        <h2>Create your account</h2>
+        <p>Free to start — no credit card required.</p>
+      </div>
+
+      <form class="auth-form" id="register-form" novalidate>
+        <div class="input-group">
+          <div class="form-group">
+            <label class="form-label" for="firstName">First name</label>
+            <input class="form-input" type="text" id="firstName" name="firstName"
+              placeholder="Jane" autocomplete="given-name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lastName">Last name</label>
+            <input class="form-input" type="text" id="lastName" name="lastName"
+              placeholder="Doe" autocomplete="family-name" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Work email</label>
+          <input class="form-input" type="email" id="email" name="email"
+            placeholder="jane@company.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div class="password-input-wrapper">
+            <input class="form-input" type="password" id="password" name="password"
+              placeholder="Min. 8 characters" autocomplete="new-password" required minlength="8">
+            <button type="button" class="password-toggle" id="toggle-password" title="Show/hide">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">Confirm password</label>
+          <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
+            placeholder="Repeat password" autocomplete="new-password" required>
+        </div>
+
+        <p class="form-error" id="register-error"></p>
+
+        <button class="btn btn-primary btn-lg w-full" id="register-btn" type="submit">
+          Create account
+        </button>
+
+        <p style="font-size:12px;color:var(--text-3);text-align:center;line-height:1.5">
+          By creating an account you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+        </p>
+      </form>
+
+      <p class="auth-switch mt-4">
+        Already have an account? <a href="/pages/login.html">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initRegisterPage } from '../js/auth.js';
+  initRegisterPage();
+</script>
+</body>
+</html>

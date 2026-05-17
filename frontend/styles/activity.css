@@ -1,0 +1,44 @@
+/* ── activity.css ── */
+.activity-feed { display: flex; flex-direction: column; gap: 1px; }
+
+.activity-entry {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  transition: background .12s;
+}
+.activity-entry:hover { background: var(--bg); }
+.activity-entry .avatar { flex-shrink: 0; margin-top: 1px; }
+.activity-body { flex: 1; }
+.activity-desc {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.activity-desc strong { color: var(--text); font-weight: 600; }
+.activity-desc a { color: var(--blue); font-weight: 600; }
+.activity-ts {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* timeline variant */
+.activity-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.activity-timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px; top: 8px; bottom: 8px;
+  width: 1.5px;
+  background: var(--border);
+}
+.activity-timeline .activity-entry {
+  position: relative;
+  padding-left: 14px;
+}

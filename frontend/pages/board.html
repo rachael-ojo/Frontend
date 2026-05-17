@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board — TaskFlow</title>
+  <link rel="stylesheet" href="../styles/global.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/avatars.css">
+  <link rel="stylesheet" href="../styles/board.css">
+  <link rel="stylesheet" href="../styles/card.css">
+  <link rel="stylesheet" href="../styles/labels.css">
+</head>
+<body style="overflow:hidden">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="navbar-brand" href="/pages/home.html">
+    <div class="navbar-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+    TaskFlow
+  </a>
+  <svg style="color:var(--text-3);flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  <input class="board-name-editable" id="board-name" value="Loading…" readonly>
+  <div class="navbar-spacer"></div>
+  <div class="navbar-actions">
+    <input class="form-input" id="board-search" placeholder="Search cards…" style="width:180px;font-size:13px;padding:7px 12px">
+    <div class="board-members-row" id="board-members"></div>
+    <button class="btn btn-secondary btn-sm" id="ai-board-summary" title="AI board summary">✨ AI</button>
+    <div class="dropdown" style="position:relative">
+      <button class="btn-icon" id="board-menu-btn" title="Board settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      </button>
+      <div class="dropdown-menu hidden" id="board-menu">
+        <button class="dropdown-item" id="rename-board"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Rename board</button>
+        <button class="dropdown-item" id="manage-members"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Manage members</button>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item danger" id="delete-board"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>Delete board</button>
+      </div>
+    </div>
+    <div class="notif-btn">
+      <a href="/pages/notifications.html" class="btn-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></a>
+      <span class="notif-badge hidden" id="notif-badge"></span>
+    </div>
+    <div class="dropdown">
+      <button class="user-menu-trigger" id="user-menu-trigger">
+        <div id="navbar-avatar"></div>
+        <svg class="user-menu-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dropdown-menu hidden" id="user-dropdown">
+        <a class="dropdown-item" href="/pages/profile.html">Profile</a>
+        <a class="dropdown-item" href="/pages/home.html">All boards</a>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item danger" id="logout-btn">Sign out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- BOARD COLUMNS -->
+<div class="board-columns-wrapper" id="board-columns">
+  <div style="display:flex;align-items:center;gap:12px;padding:40px;color:var(--text-3)">
+    <span class="spinner spinner-dark"></span> Loading board…
+  </div>
+</div>
+<button class="board-add-column" id="add-column-btn" style="position:fixed;bottom:24px;right:24px;height:auto;width:auto;padding:10px 18px;border-radius:var(--radius-lg)">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  Add column
+</button>
+
+<!-- CARD DETAIL MODAL -->
+<div class="modal-overlay hidden" id="card-detail-modal">
+  <div class="modal card-detail-modal" style="max-width:860px">
+    <div class="modal-header">
+      <h3 style="font-size:14px;color:var(--text-2)">Card detail</h3>
+      <button class="btn-icon" data-close="card-detail-modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="card-detail-body"></div>
+  </div>
+</div>
+
+<script type="module">
+  import { initBoardPage } from '../js/board.js';
+  import { getCurrentUser, logout } from '../js/auth.js';
+  import { renderAvatar, initDropdown } from '../js/helpers.js';
+  import { updateNotifBadge } from '../js/notifications.js';
+
+  await initBoardPage();
+
+  const user = getCurrentUser();
+  if (user) {
+    document.getElementById('navbar-avatar').innerHTML = renderAvatar(user, 'sm');
+  }
+  initDropdown('user-menu-trigger', 'user-dropdown');
+  document.getElementById('logout-btn')?.addEventListener('click', () => logout());
+  updateNotifBadge();
+</script>
+</body>
+</html>
